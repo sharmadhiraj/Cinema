@@ -13,5 +13,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Cinema"
+rootProject.name = "Boring Launcher"
 include(":app")
