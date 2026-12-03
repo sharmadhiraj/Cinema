@@ -1,34 +1,52 @@
 # Cinema
 
-A Sample Android Project with Architecture Components & Modern Practices.
+A small movie browser that shows the modern Android stack in one readable app. Data from [TMDB](https://www.themoviedb.org/).
 
-**Cinema** uses [TMDB API](https://www.themoviedb.org/).
+- **Movies**: Popular and Top rated tabs, search, endless scrolling.
+- **Detail**: backdrop, rating, genres, overview, cast, favorite toggle.
+- **Favorites**: saved on the device, available offline.
 
-## Work In Progress
+## What it demonstrates
 
-### To be implemented
+| Topic              | Used here                                                  |
+|--------------------|------------------------------------------------------------|
+| UI                 | Jetpack Compose, Material 3, dynamic color, edge-to-edge   |
+| Navigation         | Navigation 3 (back stack you own, saved across restarts)   |
+| State              | ViewModel + StateFlow, lifecycle-aware collection          |
+| Architecture       | MVVM, repository, unidirectional data flow                 |
+| Dependency injection | Hilt (including an assisted ViewModel)                   |
+| Network            | Retrofit + OkHttp + kotlinx.serialization                  |
+| Paging             | Paging 3 with Compose                                      |
+| Local storage      | Room (favorites)                                           |
+| Images             | Coil 3                                                     |
+| Concurrency        | Kotlin coroutines and Flow                                 |
+| Build              | Version catalog, KSP, Kotlin 2.x                           |
+| Testing            | Unit tests (ViewModel, mapping), Compose UI test           |
 
-1. **Data Binding**: Utilizing data binding for connecting UI components with data sources in a
-   declarative way.
-2. **Lifecycles**: Managing lifecycle-aware components to handle Android lifecycle events
-   efficiently.
-3. **LiveData**: Implementing LiveData for observing data changes in a lifecycle-aware manner.
-4. **Navigation**: Utilizing Navigation component for managing navigation within the app.
-5. **Paging**: Implementing paging to load large sets of data gradually.
-6. **Room**: Integrating Room for local database storage.
-7. **ViewModel**: Utilizing ViewModel to manage UI-related data in a lifecycle-aware manner.
-8. **Extension Functions**: Writing extension functions for adding functionalities to existing
-   classes without subclassing.
-9. **Hilt (Dependency Injection)**: Implementing Hilt for dependency injection.
-10. **Coroutines**: Utilizing Kotlin Coroutines for asynchronous programming.
-11. **MVVM (Model View ViewModel)**: Implementing MVVM architecture to separate concerns and improve
-    testability.
-12. **Custom Views**: Creating custom views to enhance UI/UX and demonstrate custom UI components.
-13. **Retrofit (Network)**: Integrating Retrofit for network requests and API interactions.
-14. **Jetpack Compose**: Exploring Jetpack Compose for modern UI development.
-15. **Unit Testing**: Implementing unit tests to ensure individual components of your app function
-    correctly.
-16. **UI Testing**: Adding UI tests to verify the behavior and interactions of your app's user
-    interface.
+## Structure
 
-**Note:** This app's design is intentionally simple to emphasize architectural focus.
+```
+data/    TMDB API, paging source, Room, repository
+model/   Plain app models
+di/      Hilt modules
+ui/      One package per screen (home, detail, favorites), shared components, theme
+```
+
+## Build
+
+Requires Android Studio (or JDK 17+ and the Android SDK).
+
+1. Get a free API key at [themoviedb.org/settings/api](https://www.themoviedb.org/settings/api).
+2. Add it to `local.properties` (this file is git-ignored):
+
+   ```
+   TMDB_API_KEY=your_key_here
+   ```
+
+3. Build and test:
+
+   ```
+   ./gradlew assembleDebug
+   ./gradlew testDebugUnitTest
+   ./gradlew connectedDebugAndroidTest   # needs a device or emulator
+   ```
